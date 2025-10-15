@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Registration Form</title>
+    <script>
+        function validateRegister() {
+            var user = document.getElementById("user").value;
+            var pass = document.getElementById("pass").value;
+            var dob = new Date(document.getElementById("dob").value);
+            var contact = document.getElementById("contact").value;
+            var today = new Date();
+            var passPattern = /^(?=.*[A-Z])(?=.*\d).{6,}$/;
+
+            if (user.length < 4 || user.length > 8) {
+                alert("UserID should be between 4 and 8 characters.");
+                return false;
+            } else if (!passPattern.test(pass)) {
+                alert("Password must have at least 6 characters, one number, and one uppercase letter.");
+                return false;
+            } else if (dob >= today) {
+                alert("Date of Birth should be less than today's date.");
+                return false;
+            } else if (!/^\d{10}$/.test(contact)) {
+                alert("Contact number should be exactly 10 digits.");
+                return false;
+            }
+            return true;
+        }
+    </script>
+</head>
+<body>
+    <h2>Registration Form</h2>
+    <form action="RegisterServlet" method="post" onsubmit="return validateRegister()">
+        User Id: <input type="text" id="user" name="user"><br><br>
+        Password: <input type="password" id="pass" name="pass"><br><br>
+        Date Of Birth: <input type="date" id="dob" name="dob"><br><br>
+        Gender: 
+        <input type="radio" name="gender" value="Male" checked> Male
+        <input type="radio" name="gender" value="Female"> Female<br><br>
+        State: 
+        <select name="state">
+            <option value="Karnataka">Karnataka</option>
+            <option value="Maharashtra">Maharashtra</option>
+            <option value="Delhi">Delhi</option>
+        </select><br><br>
+        Contact number: <input type="text" id="contact" name="contact"><br><br>
+        Address: <textarea name="address"></textarea><br><br>
+        <input type="submit" value="submit">
+        <input type="reset" value="reset">
+    </form>
+</body>
+</html>
